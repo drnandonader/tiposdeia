@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Guia completo dos 5 tipos de IA mais usados — com aplicações práticas na saúde. Por Dr. Fernando Nader.">
+<meta property="og:title" content="Os 5 Tipos de IA que Você Precisa Conhecer | Dr. Fernando Nader">
+<meta property="og:description" content="Texto, imagem, vídeo, som e produtividade — explicados de forma simples e com aplicações em saúde.">
+<title>Os 5 Tipos de IA na Saúde | Dr. Fernando Nader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,400;1,600&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-base:#080b0f;
+  --bg-card:#0e1318;
+  --bg-card-hover:#121821;
+  --bg-light:#f0f4f8;
+  --bg-rupture:#3dffc0;
+  --accent:#3dffc0;
+  --accent-dim:#1aaa7a;
+  --accent-glow:rgba(61,255,192,0.15);
+  --border-subtle:rgba(255,255,255,0.07);
+  --border-accent:rgba(61,255,192,0.25);
+  --text-primary:#f0f4f8;
+  --text-secondary:#8a9bb0;
+  --text-muted:#4a5a6a;
+  --text-dark:#080b0f;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg-base);
+  color:var(--text-primary);
+  font-family:'Syne',sans-serif;
+  font-size:17px;
+  line-height:1.7;
+  overflow-x:hidden;
+  background-image:
+    linear-gradient(rgba(61,255,192,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(61,255,192,0.025) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+
+::selection{background:var(--accent);color:var(--text-dark);}
+
+/* === ORBS DE LUZ === */
+.orb{position:fixed;border-radius:50%;filter:blur(140px);pointer-events:none;z-index:0;}
+.orb-1{top:-200px;right:-100px;width:500px;height:500px;background:var(--accent);opacity:0.06;}
+.orb-2{top:40vh;left:-100px;width:400px;height:400px;background:var(--accent-dim);opacity:0.07;}
+.orb-3{bottom:-200px;right:10vw;width:450px;height:450px;background:var(--accent);opacity:0.05;}
+
+/* === LAYOUT === */
+.container{max-width:880px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
+
+/* === HEADER === */
+header{padding:48px 24px 0;position:relative;z-index:2;}
+.header-bar{
+  max-width:880px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:24px;border-bottom:1px solid var(--border-subtle);
+}
+.header-label{
+  font-size:11px;font-weight:500;color:var(--text-muted);
+  letter-spacing:0.13em;text-transform:uppercase;margin-bottom:4px;
+}
+.header-name{font-size:11px;color:var(--text-muted);}
+.header-badge{
+  font-size:12px;font-weight:600;padding:8px 18px;border-radius:20px;
+  background:var(--bg-card);color:var(--text-primary);
+  border:1px solid var(--border-accent);letter-spacing:0.1em;
+}
+
+/* === HERO === */
+.hero{
+  padding:80px 0 100px;text-align:center;position:relative;z-index:2;
+}
+.hero-eyebrow{
+  font-size:12px;font-weight:600;color:var(--accent);
+  letter-spacing:0.3em;text-transform:uppercase;margin-bottom:32px;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:clamp(44px,7vw,84px);line-height:1.05;
+  text-transform:uppercase;letter-spacing:-0.01em;margin-bottom:32px;
+}
+.hero h1 .accent{color:var(--accent);}
+.hero p{
+  font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;
+  font-size:clamp(20px,2.4vw,28px);line-height:1.45;
+  color:var(--text-secondary);max-width:680px;margin:0 auto 40px;
+}
+.hero-author{
+  display:inline-flex;align-items:center;gap:14px;
+  padding:12px 22px;border-radius:40px;
+  background:var(--bg-card);border:1px solid var(--border-accent);
+}
+.hero-author-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--bg-base);border:1px solid var(--border-accent);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;
+  color:var(--accent);
+}
+.hero-author-name{font-size:14px;color:var(--text-secondary);letter-spacing:0.05em;}
+
+/* === DIVIDER === */
+.divider{
+  height:1px;max-width:880px;margin:0 auto;
+  background:linear-gradient(90deg,transparent,var(--accent),var(--accent-dim),transparent);
+  opacity:0.4;
+}
+
+/* === SEÇÕES DE TIPO === */
+.tipo-section{padding:80px 0;position:relative;z-index:2;}
+.tipo-section.alt{background:var(--bg-light);color:var(--text-dark);}
+
+.tipo-header{display:flex;align-items:center;gap:20px;margin-bottom:32px;}
+.tipo-numero{
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:88px;line-height:1;color:var(--accent-dim);
+}
+.tipo-section.alt .tipo-numero{color:var(--accent-dim);}
+.tipo-tag{
+  font-size:11px;font-weight:600;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--accent);
+}
+.tipo-section.alt .tipo-tag{color:var(--accent-dim);}
+
+.tipo-title{
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:clamp(36px,5vw,56px);line-height:1.15;margin-bottom:24px;
+  border-left:3px solid var(--accent);padding-left:24px;
+}
+.tipo-section.alt .tipo-title{border-left-color:var(--accent-dim);color:var(--text-dark);}
+.tipo-title em{font-style:italic;color:var(--accent);}
+.tipo-section.alt .tipo-title em{color:var(--accent-dim);}
+
+.tipo-intro{
+  font-size:19px;line-height:1.75;color:var(--text-secondary);
+  margin-bottom:48px;padding-left:27px;max-width:760px;
+}
+.tipo-section.alt .tipo-intro{color:#4a5a6a;}
+
+/* === CARDS DE FERRAMENTA === */
+.tools-grid{display:flex;flex-direction:column;gap:24px;}
+
+.tool-card{
+  background:var(--bg-card);border:1px solid var(--border-subtle);
+  border-radius:14px;padding:32px;
+  transition:all 0.3s ease;position:relative;overflow:hidden;
+}
+.tool-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--accent);transform:scaleY(0);transform-origin:top;
+  transition:transform 0.4s ease;
+}
+.tool-card:hover{
+  background:var(--bg-card-hover);
+  border-color:var(--border-accent);
+  transform:translateX(4px);
+}
+.tool-card:hover::before{transform:scaleY(1);}
+
+.tipo-section.alt .tool-card{
+  background:#ffffff;border:1px solid rgba(8,11,15,0.08);
+}
+.tipo-section.alt .tool-card::before{background:var(--accent-dim);}
+.tipo-section.alt .tool-card:hover{border-color:rgba(26,170,122,0.3);}
+
+.tool-header{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:16px;margin-bottom:20px;flex-wrap:wrap;
+}
+.tool-name{
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:32px;line-height:1.1;color:var(--text-primary);
+}
+.tipo-section.alt .tool-name{color:var(--text-dark);}
+.tool-name a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color 0.2s;}
+.tool-name a:hover{border-bottom-color:var(--accent);}
+
+.tool-pill{
+  font-size:10px;font-weight:600;padding:6px 14px;border-radius:20px;
+  background:rgba(61,255,192,0.1);color:var(--accent);
+  border:1px solid var(--border-accent);
+  letter-spacing:0.15em;text-transform:uppercase;white-space:nowrap;
+}
+.tipo-section.alt .tool-pill{
+  background:rgba(26,170,122,0.1);color:var(--accent-dim);
+  border:1px solid rgba(26,170,122,0.3);
+}
+
+.tool-block{margin-bottom:18px;}
+.tool-block:last-child{margin-bottom:0;}
+.tool-block-label{
+  font-size:10px;font-weight:600;color:var(--accent);
+  letter-spacing:0.2em;text-transform:uppercase;margin-bottom:8px;
+}
+.tipo-section.alt .tool-block-label{color:var(--accent-dim);}
+.tool-block-text{
+  font-size:16px;line-height:1.65;color:var(--text-secondary);
+}
+.tipo-section.alt .tool-block-text{color:#3a4754;}
+.tool-block-text strong{color:var(--text-primary);font-weight:600;}
+.tipo-section.alt .tool-block-text strong{color:var(--text-dark);}
+
+.tool-saude{
+  background:rgba(61,255,192,0.05);border:1px solid var(--border-accent);
+  border-radius:10px;padding:18px 20px;margin-top:18px;
+}
+.tipo-section.alt .tool-saude{
+  background:rgba(26,170,122,0.06);border:1px solid rgba(26,170,122,0.2);
+}
+.tool-saude .tool-block-label{margin-bottom:6px;}
+.tool-saude .tool-block-text{font-size:15px;}
+
+/* === SLIDE 6 — RUPTURA === */
+.ruptura{
+  background:var(--bg-rupture);color:var(--text-dark);
+  padding:100px 24px;position:relative;z-index:2;
+  background-image:none;
+}
+.ruptura .container{max-width:880px;}
+.ruptura-eyebrow{
+  font-size:12px;font-weight:600;letter-spacing:0.3em;
+  text-transform:uppercase;color:rgba(8,11,15,0.6);margin-bottom:32px;
+}
+.ruptura h2{
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:clamp(36px,5.5vw,64px);line-height:1.1;
+  color:var(--text-dark);margin-bottom:32px;
+}
+.ruptura h2 em{font-style:italic;font-weight:600;}
+.ruptura-divider{
+  height:1px;background:rgba(8,11,15,0.2);margin:32px 0;
+}
+.ruptura-text{
+  font-size:clamp(18px,2vw,22px);line-height:1.6;
+  color:rgba(8,11,15,0.78);margin-bottom:32px;max-width:760px;
+}
+.ruptura-tags{display:flex;gap:12px;flex-wrap:wrap;}
+.ruptura-tag{
+  font-size:13px;font-weight:600;padding:10px 20px;border-radius:24px;
+  background:rgba(8,11,15,0.08);color:var(--text-dark);
+  letter-spacing:0.08em;
+}
+
+/* === MINHAS ESCOLHIDAS === */
+.escolhidas{
+  padding:100px 0;position:relative;z-index:2;
+  border-top:1px solid var(--border-subtle);
+}
+.escolhidas-header{text-align:center;margin-bottom:64px;}
+.escolhidas-eyebrow{
+  font-size:12px;font-weight:600;color:var(--accent);
+  letter-spacing:0.3em;text-transform:uppercase;margin-bottom:20px;
+}
+.escolhidas-header h2{
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:clamp(36px,5vw,56px);line-height:1.15;margin-bottom:20px;
+}
+.escolhidas-header h2 em{font-style:italic;color:var(--accent);}
+.escolhidas-header p{
+  font-size:17px;color:var(--text-secondary);max-width:600px;margin:0 auto;
+  line-height:1.7;
+}
+
+.escolhida-card{
+  background:linear-gradient(135deg,rgba(61,255,192,0.04),rgba(26,170,122,0.02));
+  border:1px solid var(--border-accent);
+  border-radius:16px;padding:40px;margin-bottom:24px;
+  position:relative;overflow:hidden;
+}
+.escolhida-card::after{
+  content:'';position:absolute;top:0;right:0;width:120px;height:120px;
+  background:var(--accent);opacity:0.06;border-radius:50%;
+  filter:blur(50px);
+}
+.escolhida-header{display:flex;align-items:center;gap:18px;margin-bottom:24px;}
+.escolhida-icon{
+  width:56px;height:56px;border-radius:14px;
+  background:var(--bg-base);border:1px solid var(--border-accent);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;
+  color:var(--accent);flex-shrink:0;
+}
+.escolhida-title-area{flex:1;min-width:0;}
+.escolhida-title{
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:30px;color:var(--text-primary);line-height:1.1;margin-bottom:4px;
+}
+.escolhida-tag{
+  font-size:11px;font-weight:600;color:var(--accent);
+  letter-spacing:0.2em;text-transform:uppercase;
+}
+.escolhida-quote{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;
+  font-size:19px;line-height:1.6;color:var(--text-secondary);
+  border-left:2px solid var(--accent);padding-left:20px;margin-bottom:0;
+}
+
+/* === CTA FINAL === */
+.cta-final{
+  background:var(--bg-light);color:var(--text-dark);
+  padding:100px 24px;text-align:center;position:relative;z-index:2;
+  background-image:none;
+}
+.cta-final .container{max-width:680px;}
+.cta-eyebrow{
+  font-size:12px;font-weight:600;color:var(--accent-dim);
+  letter-spacing:0.3em;text-transform:uppercase;margin-bottom:24px;
+}
+.cta-final h2{
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:clamp(34px,4.5vw,52px);line-height:1.15;
+  color:var(--text-dark);margin-bottom:24px;
+}
+.cta-final h2 em{font-style:italic;color:var(--accent-dim);}
+.cta-final p{
+  font-size:17px;line-height:1.7;color:#4a5a6a;margin-bottom:36px;
+}
+.cta-button{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:18px 36px;border-radius:40px;
+  background:var(--text-dark);color:var(--accent);
+  font-family:'Syne',sans-serif;font-size:15px;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;
+  border:1px solid var(--border-accent);transition:all 0.3s ease;
+}
+.cta-button:hover{
+  background:var(--accent);color:var(--text-dark);transform:translateY(-2px);
+}
+.cta-author{
+  display:inline-flex;align-items:center;gap:12px;
+  margin-top:48px;padding-top:32px;
+  border-top:1px solid rgba(8,11,15,0.1);
+}
+.cta-author-avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--text-dark);border:1px solid rgba(61,255,192,0.4);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;
+  color:var(--accent);
+}
+.cta-author-name{
+  font-size:14px;font-weight:500;color:var(--text-dark);letter-spacing:0.05em;
+}
+
+/* === FOOTER === */
+footer{
+  padding:32px 24px;background:var(--bg-base);
+  border-top:1px solid var(--border-subtle);text-align:center;
+  position:relative;z-index:2;
+}
+footer p{
+  font-size:11px;color:var(--text-muted);letter-spacing:0.13em;
+  text-transform:uppercase;
+}
+
+/* === SECTION DIVIDER MARKER === */
+.section-marker{
+  text-align:center;padding:48px 0 0;
+  font-size:11px;font-weight:600;color:var(--text-muted);
+  letter-spacing:0.3em;text-transform:uppercase;
+  position:relative;z-index:2;
+}
+
+/* === RESPONSIVO === */
+@media (max-width:768px){
+  body{font-size:16px;}
+  .container{padding:0 20px;}
+  header{padding:32px 20px 0;}
+  .hero{padding:60px 0 70px;}
+  .hero-eyebrow{font-size:11px;letter-spacing:0.25em;margin-bottom:24px;}
+  .tipo-section{padding:60px 0;}
+  .tipo-header{gap:16px;margin-bottom:24px;flex-wrap:wrap;}
+  .tipo-numero{font-size:64px;}
+  .tipo-title{padding-left:18px;border-left-width:3px;}
+  .tipo-intro{padding-left:21px;font-size:17px;}
+  .tool-card{padding:24px;}
+  .tool-name{font-size:26px;}
+  .tool-header{flex-direction:column;align-items:flex-start;}
+  .ruptura{padding:70px 20px;}
+  .escolhidas{padding:70px 0;}
+  .escolhida-card{padding:28px;}
+  .escolhida-header{flex-wrap:wrap;}
+  .cta-final{padding:70px 20px;}
+}
+
+@media (max-width:480px){
+  .hero h1{font-size:42px;}
+  .tipo-title{font-size:30px;}
+  .tool-name{font-size:24px;}
+  .escolhida-title{font-size:24px;}
+  .escolhida-quote{font-size:17px;}
+}
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<header>
+  <div class="header-bar">
+    <div>
+      <div class="header-label">Inteligência Artificial</div>
+      <div class="header-name">Dr. Fernando Nader</div>
+    </div>
+    <div class="header-badge">GUIA COMPLETO</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Guia sem enrolação · Para profissionais de saúde</div>
+    <h1>Os 5 Tipos de <span class="accent">IA</span><br>Que Você Precisa Conhecer</h1>
+    <p>Texto, imagem, vídeo, som e produtividade — explicados de forma simples, com aplicações reais na medicina e na saúde.</p>
+    <div class="hero-author">
+      <div class="hero-author-avatar">F</div>
+      <div class="hero-author-name">@dr.fernandonader · Médico, Geriatria & Neurologia</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TIPO 1 — TEXTO -->
+<section class="tipo-section">
+  <div class="container">
+    <div class="tipo-header">
+      <div class="tipo-numero">01</div>
+      <div class="tipo-tag">IA de Texto</div>
+    </div>
+    <h2 class="tipo-title">Conversa, escreve e <em>pensa junto com você</em></h2>
+    <p class="tipo-intro">São os chamados modelos de linguagem. Você digita uma pergunta ou pedido em linguagem natural e a IA responde em texto: resume artigos, traduz, escreve e-mails, redige laudos, explica conceitos, cria roteiros, organiza ideias.</p>
+
+    <div class="tools-grid">
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name"><a href="https://chat.openai.com" target="_blank" rel="noopener">ChatGPT</a></div>
+          <div class="tool-pill">OpenAI</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">É a IA de texto mais popular do mundo. Conversa, escreve, programa, analisa imagens e até navega na web. Tem versão gratuita e paga.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Versatilidade.</strong> Faz quase tudo razoavelmente bem. Tem ecossistema gigante de plugins, GPTs personalizados e integração com Word, Excel e e-mail.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Resumir prontuários longos, gerar orientações de alta para pacientes, traduzir artigos do PubMed, criar roteiros de aula, escrever pareceres iniciais e estruturar revisões de literatura.</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name"><a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></div>
+          <div class="tool-pill">Anthropic</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">Modelo focado em raciocínio profundo, escrita longa e análise de documentos. Lê PDFs gigantes inteiros sem perder o fio da meada.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Análise documental e tom natural.</strong> Escreve em português com sensibilidade, raciocina passo a passo e é exemplar para textos técnicos extensos como dissertações, pareceres e protocolos.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Análise de diretrizes clínicas, estruturação de TCC e mestrado, pareceres médicos formais, revisão de prontuários complexos e produção de material educativo para pacientes idosos.</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name"><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a></div>
+          <div class="tool-pill">Google</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">IA do Google integrada ao Gmail, Docs, Drive, Agenda e Meet. Trabalha com texto, imagem, áudio e vídeo no mesmo lugar.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Integração nativa com o Google Workspace.</strong> Resume e-mails direto na caixa de entrada, escreve no Docs, monta apresentações no Slides e analisa anexos sem sair da tela.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Triagem rápida de e-mails de pacientes, resumos automáticos de reuniões clínicas no Meet, agenda inteligente para consultórios e construção de aulas direto no Google Slides.</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name"><a href="https://copilot.microsoft.com" target="_blank" rel="noopener">Copilot</a></div>
+          <div class="tool-pill">Microsoft</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">IA da Microsoft integrada ao Windows, Word, Excel, PowerPoint, Outlook e Teams. Vem instalada nos Office mais novos.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Já está dentro das ferramentas que o profissional de saúde usa todo dia.</strong> Faz fórmulas no Excel, monta slides no PowerPoint e responde e-mails no Outlook com um clique.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Análise de planilhas com dados clínicos, geração automática de slides para congressos, resposta rápida a e-mails administrativos e elaboração de relatórios em Word.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-marker">— · —</div>
+
+<!-- TIPO 2 — IMAGEM -->
+<section class="tipo-section alt">
+  <div class="container">
+    <div class="tipo-header">
+      <div class="tipo-numero">02</div>
+      <div class="tipo-tag">IA de Imagem</div>
+    </div>
+    <h2 class="tipo-title">Você descreve, <em>ela desenha em segundos</em></h2>
+    <p class="tipo-intro">Modelos generativos visuais. Você escreve uma frase em português descrevendo o que quer ver e a IA cria a imagem do zero — fotos realistas, ilustrações, capas, posts e até retratos. Não exige nenhum conhecimento de design ou Photoshop.</p>
+
+    <div class="tools-grid">
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name"><a href="https://www.midjourney.com" target="_blank" rel="noopener">Midjourney</a></div>
+          <div class="tool-pill">Midjourney Inc.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">Considerada a IA com o melhor resultado estético de imagem. Cria visuais cinematográficos, artísticos e altamente detalhados.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Qualidade artística superior.</strong> Imagens com luz, composição e textura de nível profissional — quase indistinguíveis de fotografia ou ilustração feita à mão.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Capas para redes sociais médicas, ilustrações conceituais para palestras (cérebro, neurônios, células), imagens para campanhas de prevenção e arte editorial para artigos e livros.</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name">DALL·E</div>
+          <div class="tool-pill">OpenAI</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">IA de imagem da OpenAI, integrada ao ChatGPT. Você gera imagens dentro da própria conversa, sem precisar abrir outra plataforma.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Facilidade absoluta.</strong> Já está dentro do ChatGPT — sem cadastro extra, sem aprender comando especial. Ótimo para quem está começando.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Ilustrações didáticas rápidas para Stories e posts, esquemas anatômicos simplificados para pacientes, imagens para apresentações em consulta e thumbnails para vídeos educativos.</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name"><a href="https://leonardo.ai" target="_blank" rel="noopener">Leonardo AI</a></div>
+          <div class="tool-pill">Leonardo.Ai</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">Plataforma de geração de imagem com controle fino do estilo, modelos especializados e versão gratuita generosa.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Customização e modelos prontos.</strong> Tem dezenas de estilos pré-treinados (realista, anime, 3D, ilustração, cinematográfico) e permite criar personagens com identidade visual consistente.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Criação de mascotes para projetos educativos infantis, infográficos médicos com identidade visual própria, materiais de marketing para clínicas e elementos visuais para cursos online.</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name"><a href="https://ideogram.ai" target="_blank" rel="noopener">Ideogram</a></div>
+          <div class="tool-pill">Ideogram</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">IA de imagem que se especializou em renderizar texto dentro da imagem com precisão — algo que outras ferramentas ainda erram bastante.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Texto legível dentro da imagem.</strong> Faz cartazes, capas com título escrito, banners e logos sem aquele "texto borrado" típico das outras IAs.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Cartazes de campanha de vacinação, banners de eventos médicos, capas de e-books com título e identidade visual prontos, posts com chamada de texto integrada à imagem.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TIPO 3 — VÍDEO -->
+<section class="tipo-section">
+  <div class="container">
+    <div class="tipo-header">
+      <div class="tipo-numero">03</div>
+      <div class="tipo-tag">IA de Vídeo</div>
+    </div>
+    <h2 class="tipo-title">Roteiro virou cena, <em>sem câmera nem edição</em></h2>
+    <p class="tipo-intro">Você descreve uma cena em texto e a IA gera um vídeo curto com movimento, luz, personagem e câmera. Outras versões animam fotos antigas, criam avatares falantes ou dublam vídeos em qualquer idioma com sincronização labial.</p>
+
+    <div class="tools-grid">
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name">Sora</div>
+          <div class="tool-pill">OpenAI</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">IA de vídeo da OpenAI. Gera clipes cinematográficos a partir de uma descrição em texto, com qualidade próxima de produção profissional.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Realismo e coerência cinematográfica.</strong> Mantém personagens consistentes entre cenas, simula física do mundo real e tem direção de câmera surpreendentemente cinematográfica.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Reconstituições visuais de processos fisiológicos para aulas, animações narrativas sobre envelhecimento e cognição, abertura cinematográfica para cursos e conteúdos sobre prevenção.</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name"><a href="https://runwayml.com" target="_blank" rel="noopener">Runway</a></div>
+          <div class="tool-pill">Runway</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">Plataforma completa de criação e edição de vídeo com IA. Gera, edita, remove fundo, troca cenário e estende clipes existentes.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Edição inteligente.</strong> Não só gera vídeo do zero como também transforma vídeos que você já tem — remove fundo, prolonga cenas curtas, troca elementos e aplica efeitos profissionais.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Edição automática de vídeos de aulas, remoção de fundo de gravações em consultório, criação de vinhetas para canal médico no YouTube e ajuste fino de Reels educativos.</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name">Veo</div>
+          <div class="tool-pill">Google</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">IA de vídeo do Google, integrada ao Gemini e ao YouTube. Gera vídeos longos em alta resolução com cinematografia detalhada.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Vídeos mais longos e em alta resolução.</strong> Vai além do clipe de 5 segundos — produz cenas estendidas com qualidade de filmagem real.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Vídeos longos para canal de saúde no YouTube, materiais audiovisuais para projetos como Encantadores de Mentes e narrativas estendidas para apresentações em congressos.</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name"><a href="https://www.heygen.com" target="_blank" rel="noopener">HeyGen</a></div>
+          <div class="tool-pill">HeyGen</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">Cria avatares falantes a partir de uma foto e um texto. Também faz dublagem de vídeo em qualquer idioma com sincronização labial perfeita.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Avatar com sua cara, sem você gravar.</strong> Você grava o rosto uma vez, a IA aprende e depois gera vídeos novos só com texto. Economia gigante de tempo de gravação.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Avatar do médico para cursos e Stories sem precisar regravar, dublagem de aulas para outros idiomas, atendimento educativo automatizado para pacientes e vídeos personalizados de orientação.</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name"><a href="https://www.klingai.com" target="_blank" rel="noopener">Kling</a></div>
+          <div class="tool-pill">Kuaishou</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">IA de vídeo chinesa que ganhou destaque por gerar movimento humano realista — gestos, expressões e caminhada bem naturais.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Movimento humano fluido.</strong> Lida bem com cenas de pessoas se movendo, dançando, andando e interagindo — algo que outras IAs ainda fazem com defeitos visíveis.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Animações de exercícios físicos para idosos, demonstrações de fisioterapia e mobilidade, simulações de marcha e equilíbrio para conteúdo de prevenção de quedas.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RUPTURA -->
+<section class="ruptura">
+  <div class="container">
+    <div class="ruptura-eyebrow">Pare e pense</div>
+    <h2>Antes a IA só processava informação.<br>Hoje ela <em>cria</em>.</h2>
+    <div class="ruptura-divider"></div>
+    <p class="ruptura-text">Texto, imagem, vídeo e som — tudo agora pode ser gerado a partir de uma frase. Para a saúde, isso significa material educativo em escala, conteúdo personalizado para cada paciente e tempo livre para o que importa: a relação humana.</p>
+    <div class="ruptura-tags">
+      <span class="ruptura-tag">TEXTO</span>
+      <span class="ruptura-tag">IMAGEM</span>
+      <span class="ruptura-tag">VÍDEO</span>
+      <span class="ruptura-tag">SOM</span>
+      <span class="ruptura-tag">PRODUTIVIDADE</span>
+    </div>
+  </div>
+</section>
+
+<!-- TIPO 4 — SOM -->
+<section class="tipo-section">
+  <div class="container">
+    <div class="tipo-header">
+      <div class="tipo-numero">04</div>
+      <div class="tipo-tag">IA de Som e Música</div>
+    </div>
+    <h2 class="tipo-title">Música e voz humana <em>a partir de um pedido</em></h2>
+    <p class="tipo-intro">Compõe canções com letra e instrumentos, gera locuções realistas em qualquer idioma, clona voz para narração e cria trilha sonora para vídeo. Você define o estilo — samba, MPB, lo-fi, rock — e a IA entrega.</p>
+
+    <div class="tools-grid">
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name"><a href="https://suno.com" target="_blank" rel="noopener">Suno</a></div>
+          <div class="tool-pill">Suno AI</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">A IA de música mais popular do mundo. Você descreve o estilo e o tema (ou cola uma letra) e ela gera música completa com vocal, instrumentos e mixagem.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Música completa em segundos, com vocal em português.</strong> A versão mais nova canta em PT-BR com pronúncia natural — algo raro entre IAs musicais.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Trilha personalizada para vídeos educativos, jingles de campanha de saúde, músicas terapêuticas para idosos com demência (memória afetiva), abertura sonora para podcasts e cursos online.</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name"><a href="https://www.udio.com" target="_blank" rel="noopener">Udio</a></div>
+          <div class="tool-pill">Udio</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">Concorrente direta da Suno com foco em qualidade sonora superior. Faz músicas com produção mais limpa e fidelidade próxima de estúdio.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Qualidade de produção e detalhe instrumental.</strong> O som é mais "limpo" e profissional — boa escolha para quem quer música sem o tom mais "demo" de IA.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Trilhas para vídeos institucionais de clínicas, música de fundo para meditações guiadas e mindfulness, ambientação sonora para podcasts de bem-estar.</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name"><a href="https://elevenlabs.io" target="_blank" rel="noopener">ElevenLabs</a></div>
+          <div class="tool-pill">ElevenLabs</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">Referência mundial em voz sintética. Gera locuções em qualquer idioma, clona sua voz a partir de um curto sample e dubla vídeos com sincronização perfeita.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Voz humana indistinguível da real.</strong> Reproduz emoção, pausas naturais e respiração — o padrão-ouro para narração com IA hoje.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Narração de aulas e e-books médicos com sua própria voz sem regravar, audiobooks para pacientes com baixa visão, dublagem de aulas para outros idiomas e voz para chatbots de orientação ao paciente.</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name"><a href="https://mubert.com" target="_blank" rel="noopener">Mubert</a></div>
+          <div class="tool-pill">Mubert</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">Gera trilhas instrumentais sem direitos autorais para uso comercial. Você define o mood e o tempo de duração e a IA cria.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Trilha livre de royalties.</strong> Música garantidamente sem reclamação de direitos autorais no YouTube, Reels e podcasts.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Trilha sonora para Reels e Shorts médicos sem risco de bloqueio, fundo musical para vídeos de consultório, ambientação sonora para salas de espera e clínicas geriátricas.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-marker">— · —</div>
+
+<!-- TIPO 5 — PRODUTIVIDADE -->
+<section class="tipo-section alt">
+  <div class="container">
+    <div class="tipo-header">
+      <div class="tipo-numero">05</div>
+      <div class="tipo-tag">IA de Produtividade</div>
+    </div>
+    <h2 class="tipo-title">Sua agenda, e-mail e tarefas <em>no piloto automático</em></h2>
+    <p class="tipo-intro">Resume reuniões, organiza e-mails, marca agenda, transcreve áudios, monta planilhas, dispara fluxos de trabalho e até executa tarefas no seu computador. Funciona como um estagiário invisível disponível 24 horas por dia.</p>
+
+    <div class="tools-grid">
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name"><a href="https://www.notion.so" target="_blank" rel="noopener">Notion AI</a></div>
+          <div class="tool-pill">Notion</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">IA dentro do Notion — espaço de trabalho que junta documentos, banco de dados, tarefas e wiki. Resume páginas, escreve textos e responde perguntas com base no que já está cadastrado.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Conhece o seu próprio conteúdo.</strong> Diferente de outras IAs, ela responde com base nas suas anotações, prontuários e bancos de dados pessoais — virou uma segunda memória.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Banco de dados de pacientes (com cuidado de LGPD), biblioteca pessoal de artigos comentados, gestão de cursos e mestrado, organização de projetos clínicos e wiki interna de clínicas.</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name">Copilot 365</div>
+          <div class="tool-pill">Microsoft</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">Copilot integrado ao pacote Microsoft 365 — Word, Excel, PowerPoint, Outlook e Teams. Atua como copiloto dentro de cada um deles.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Já vem nas ferramentas que você usa todo dia.</strong> Resume reuniões do Teams, monta apresentação do Word, cria fórmulas no Excel sem você sair do programa.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Resumo automático de reuniões clínicas no Teams, análise rápida de planilhas com indicadores hospitalares, criação de slides em segundos para aulas e relatórios médicos automáticos.</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name"><a href="https://zapier.com" target="_blank" rel="noopener">Zapier</a></div>
+          <div class="tool-pill">Zapier</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">Plataforma de automação que conecta milhares de aplicativos. Cria fluxos do tipo "quando acontecer X, faça Y" sem programação.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Automação sem código.</strong> Liga seu WhatsApp ao Google Sheets, ao e-mail, ao ChatGPT e à agenda — tudo dialoga sozinho, no automático.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Quando paciente preenche formulário, agenda automática + WhatsApp de confirmação + ficha cadastrada na planilha. Disparo automático de orientações pós-consulta. Captação de leads de cursos e palestras.</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-name"><a href="https://fellow.app" target="_blank" rel="noopener">Fellow</a></div>
+          <div class="tool-pill">Fellow</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Pra que serve</div>
+          <div class="tool-block-text">IA especializada em reuniões. Transcreve, resume, identifica decisões e gera lista de tarefas a partir do que foi falado.</div>
+        </div>
+        <div class="tool-block">
+          <div class="tool-block-label">Ponto forte</div>
+          <div class="tool-block-text"><strong>Transforma conversa em ação.</strong> Não entrega só uma transcrição — entrega o resumo, as decisões tomadas e os próximos passos prontos para enviar.</div>
+        </div>
+        <div class="tool-saude">
+          <div class="tool-block-label">Na saúde</div>
+          <div class="tool-block-text">Discussões de caso clínico documentadas automaticamente, atas de reuniões hospitalares, decisões de equipe multidisciplinar registradas e listas de tarefas para residentes.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MINHAS ESCOLHIDAS -->
+<section class="escolhidas">
+  <div class="container">
+    <div class="escolhidas-header">
+      <div class="escolhidas-eyebrow">Recomendação pessoal</div>
+      <h2>Minhas <em>escolhidas</em></h2>
+      <p>Entre todas as ferramentas que testei, essas são as que uso de verdade no meu dia a dia clínico, acadêmico e criativo. Cada uma resolve um problema específico melhor do que qualquer alternativa.</p>
+    </div>
+
+    <div class="escolhida-card">
+      <div class="escolhida-header">
+        <div class="escolhida-icon">C</div>
+        <div class="escolhida-title-area">
+          <div class="escolhida-title">Claude</div>
+          <div class="escolhida-tag">Para escrita longa e raciocínio clínico</div>
+        </div>
+      </div>
+      <p class="escolhida-quote">É o cérebro que me acompanha em pareceres médicos, dissertação de mestrado, análise de prontuários complexos e estruturação de projetos. Escreve em português com sensibilidade real e raciocina passo a passo — não dá respostas rasas. É a IA que mais respeita o tempo de quem escreve com profundidade.</p>
+    </div>
+
+    <div class="escolhida-card">
+      <div class="escolhida-header">
+        <div class="escolhida-icon">S</div>
+        <div class="escolhida-title-area">
+          <div class="escolhida-title">Suno</div>
+          <div class="escolhida-tag">Para criar música original</div>
+        </div>
+      </div>
+      <p class="escolhida-quote">Mudou completamente como produzo conteúdo audiovisual. Faço trilha personalizada para Reels, abertura sonora para projetos como Encantadores de Mentes e até experimentações com música terapêutica para o ecossistema Solar dos Heróis. A versão nova canta em português com pronúncia natural — é coisa de outro mundo.</p>
+    </div>
+
+    <div class="escolhida-card">
+      <div class="escolhida-header">
+        <div class="escolhida-icon">C</div>
+        <div class="escolhida-title-area">
+          <div class="escolhida-title">Canva</div>
+          <div class="escolhida-tag">Para design rápido com IA integrada</div>
+        </div>
+      </div>
+      <p class="escolhida-quote">Onde tudo se materializa visualmente. Crio carrosséis, apresentações de aula, materiais para pacientes e identidade visual de cursos sem depender de designer. A IA dentro do Canva agora gera imagem, escreve texto e monta layouts inteiros — virou minha mesa de trabalho gráfico.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="container">
+    <div class="cta-eyebrow">Próximo passo</div>
+    <h2>A IA não vai te substituir.<br>Quem usa IA é que <em>vai substituir quem não usa.</em></h2>
+    <p>Escolha uma ferramenta dessa lista. Use ela todo dia por uma semana. Em 7 dias você terá clareza do que ela pode fazer pelo seu trabalho — e nunca mais vai querer voltar atrás.</p>
+    <a href="https://www.instagram.com/dr.fernandonader" target="_blank" rel="noopener" class="cta-button">Me siga no Instagram →</a>
+    <div class="cta-author">
+      <div class="cta-author-avatar">F</div>
+      <div class="cta-author-name">Dr. Fernando Nader · @dr.fernandonader</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© Dr. Fernando Nader · Inteligência Artificial na Saúde</p>
+</footer>
+
+</body>
+</html>
